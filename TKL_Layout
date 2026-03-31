@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Keyboard Color Preview</title>
+
+<style>
+body {
+  background: #1f1f1f;
+  color: white;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 控制面板 */
+.controls {
+  margin: 20px;
+}
+
+.keyboard {
+  display: grid;
+  gap: 6px;
+}
+
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 6px;
+}
+
+.key {
+  background: var(--main-color);
+  padding: 10px;
+  text-align: center;
+  border-radius: 6px;
+  min-width: 40px;
+  transition: 0.2s;
+}
+
+.key.accent {
+  background: var(--accent-color);
+}
+
+.key.wide { min-width: 80px; }
+.key.xwide { min-width: 120px; }
+.key.space { min-width: 300px; }
+
+/* 預設顏色 */
+:root {
+  --main-color: #3a3a3a;
+  --accent-color: #7f95a8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="controls">
+  主色：
+  <input type="color" id="mainColor" value="#3a3a3a">
+  
+  強調色：
+  <input type="color" id="accentColor" value="#7f95a8">
+</div>
+
+<div class="keyboard">
+
+  <div class="row">
+    <div class="key accent">Esc</div>
+    <div class="key">F1</div><div class="key">F2</div><div class="key">F3</div><div class="key">F4</div>
+    <div class="key accent">F5</div><div class="key accent">F6</div><div class="key accent">F7</div><div class="key accent">F8</div>
+    <div class="key">F9</div><div class="key">F10</div><div class="key">F11</div><div class="key">F12</div>
+  </div>
+
+  <div class="row">
+    <div class="key">~</div>
+    <div class="key">1</div><div class="key">2</div><div class="key">3</div>
+    <div class="key">4</div><div class="key">5</div><div class="key">6</div>
+    <div class="key">7</div><div class="key">8</div><div class="key">9</div>
+    <div class="key">0</div>
+    <div class="key">-</div><div class="key">=</div>
+    <div class="key xwide accent">Backspace</div>
+  </div>
+
+  <div class="row">
+    <div class="key wide accent">Tab</div>
+    <div class="key">Q</div><div class="key">W</div><div class="key">E</div>
+    <div class="key">R</div><div class="key">T</div><div class="key">Y</div>
+    <div class="key">U</div><div class="key">I</div><div class="key">O</div><div class="key">P</div>
+  </div>
+
+  <div class="row">
+    <div class="key wide accent">Caps</div>
+    <div class="key">A</div><div class="key">S</div><div class="key">D</div>
+    <div class="key">F</div><div class="key">G</div><div class="key">H</div>
+    <div class="key">J</div><div class="key">K</div><div class="key">L</div>
+    <div class="key xwide accent">Enter</div>
+  </div>
+
+  <div class="row">
+    <div class="key xwide accent">Shift</div>
+    <div class="key">Z</div><div class="key">X</div><div class="key">C</div>
+    <div class="key">V</div><div class="key">B</div><div class="key">N</div>
+    <div class="key">M</div>
+    <div class="key xwide accent">Shift</div>
+  </div>
+
+  <div class="row">
+    <div class="key accent">Ctrl</div>
+    <div class="key accent">Alt</div>
+    <div class="key space"></div>
+    <div class="key accent">Alt</div>
+    <div class="key accent">Ctrl</div>
+  </div>
+
+</div>
+
+<script>
+const mainPicker = document.getElementById("mainColor");
+const accentPicker = document.getElementById("accentColor");
+
+mainPicker.addEventListener("input", () => {
+  document.documentElement.style.setProperty('--main-color', mainPicker.value);
+});
+
+accentPicker.addEventListener("input", () => {
+  document.documentElement.style.setProperty('--accent-color', accentPicker.value);
+});
+</script>
+
+</body>
+</html>
